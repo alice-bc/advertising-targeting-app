@@ -109,6 +109,39 @@ results = df.copy()
 results["propensity_score"] = propensity
 results["predicted_uplift"] = uplift
 
+
+# Display model prediction results
+st.subheader("Prediction Summary")
+
+prediction_summary = pd.DataFrame({
+    "Metric": [
+        "Mean Conversion Propensity",
+        "Mean Treatment Probability",
+        "Mean Control Probability",
+        "Mean Predicted Uplift"
+    ],
+    "Value (%)": [
+        propensity.mean() * 100,
+        p_treatment.mean() * 100,
+        p_control.mean() * 100,
+        uplift.mean() * 100
+    ]
+})
+
+st.dataframe(
+    prediction_summary.round(4),
+    hide_index=True
+)
+
+st.subheader("Individual Predictions")
+
+st.dataframe(
+    results[
+        features + ["propensity_score", "predicted_uplift"]
+    ].head(10).round(6)
+)
+
+
 # 3. Targeting decisions
 st.header("3. Targeting Strategy")
 
